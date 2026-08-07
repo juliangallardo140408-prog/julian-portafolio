@@ -1,0 +1,736 @@
+/* ============ VARIABLES — paleta "consola retro" ============ */
+:root {
+  --cielo: #5C94FC;
+  --cielo-oscuro: #3468d6;
+  --ladrillo: #B53120;
+  --ladrillo-oscuro: #7a2015;
+  --bloque: #FBD000;
+  --bloque-oscuro: #c99e00;
+  --tuberia: #00A800;
+  --tuberia-oscura: #006400;
+  --tierra: #603813;
+  --tierra-clara: #8b5a2b;
+  --crema: #fdf6e3;
+  --texto: #2b1d0e;
+  --texto-suave: #5a4632;
+  --fuente-pixel: "Press Start 2P", cursive;
+  --fuente-texto: "VT323", monospace;
+  --max-ancho: 1000px;
+}
+
+/* ============ RESET ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1.3rem;
+  color: var(--texto);
+  background: var(--crema);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-pixel);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: var(--max-ancho);
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ============ HUD / NAVBAR ============ */
+.hud {
+  position: sticky;
+  top: 0;
+  background: var(--texto);
+  border-bottom: 4px solid var(--bloque);
+  z-index: 100;
+}
+
+.hud__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  gap: 20px;
+  max-width: var(--max-ancho);
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.hud__logo {
+  font-family: var(--fuente-pixel);
+  font-size: 0.7rem;
+  color: var(--bloque);
+  white-space: nowrap;
+}
+
+.hud__links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.hud__links a {
+  font-family: var(--fuente-pixel);
+  font-size: 0.6rem;
+  color: var(--crema);
+  transition: color 0.15s;
+}
+
+.hud__links a:hover {
+  color: var(--bloque);
+}
+
+.hud__stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fuente-pixel);
+  font-size: 0.75rem;
+  color: var(--crema);
+  white-space: nowrap;
+}
+
+/* --- Moneda 3D real (perspectiva + rotateY) --- */
+.coin3d {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  perspective: 200px;
+}
+
+.coin3d__face {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, var(--bloque) 60%, var(--bloque-oscuro));
+  border: 2px solid var(--bloque-oscuro);
+  animation: girar-moneda-3d 1.4s linear infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes girar-moneda-3d {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+/* ============ HERO 3D ============ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 700px;
+  padding: 60px 0 0;
+  background: linear-gradient(180deg, var(--cielo), var(--cielo-oscuro));
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 700px;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.layer {
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+/* --- Nubes flotando (capa de fondo, más profundidad) --- */
+.layer--nubes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 50px;
+  opacity: 0.95;
+}
+
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud--1 { width: 90px; height: 34px; top: 60px; left: -120px; animation: flotar 22s linear infinite; }
+.cloud--1::before { width: 46px; height: 46px; top: -22px; left: 10px; }
+.cloud--1::after  { width: 34px; height: 34px; top: -14px; left: 50px; }
+
+.cloud--2 { width: 70px; height: 26px; top: 130px; left: -200px; animation: flotar 28s linear infinite 6s; }
+.cloud--2::before { width: 36px; height: 36px; top: -16px; left: 8px; }
+.cloud--2::after  { width: 26px; height: 26px; top: -10px; left: 38px; }
+
+.cloud--3 { width: 60px; height: 22px; top: 40px; left: -260px; animation: flotar 18s linear infinite 3s; }
+.cloud--3::before { width: 30px; height: 30px; top: -14px; left: 6px; }
+.cloud--3::after  { width: 22px; height: 22px; top: -8px; left: 32px; }
+
+@keyframes flotar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 300px)); }
+}
+
+/* --- Cubo 3D giratorio (las 4 habilidades en sus caras) --- */
+.cube-wrap {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+  perspective: 500px;
+}
+
+.cube {
+  width: 70px;
+  height: 70px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: girar-cubo 9s linear infinite;
+}
+
+.cube__face {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  background: var(--bloque);
+  border: 3px solid var(--texto);
+  box-shadow: inset 0 0 0 4px var(--bloque-oscuro);
+}
+
+.cube__face--front  { transform: translateZ(35px); }
+.cube__face--back   { transform: translateZ(-35px) rotateY(180deg); }
+.cube__face--right  { transform: rotateY(90deg) translateZ(35px); background: var(--ladrillo); color: var(--crema); }
+.cube__face--left   { transform: rotateY(-90deg) translateZ(35px); background: var(--ladrillo); color: var(--crema); }
+.cube__face--top    { transform: rotateX(90deg) translateZ(35px); background: var(--tuberia); color: var(--crema); }
+.cube__face--bottom { transform: rotateX(-90deg) translateZ(35px); background: var(--tuberia); color: var(--crema); }
+
+@keyframes girar-cubo {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* --- Bloques flotantes con monedas --- */
+.layer--bloques {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  padding-top: 20px;
+  flex-wrap: wrap;
+  transform-style: preserve-3d;
+}
+
+.block {
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--texto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-pixel);
+  font-size: 1.1rem;
+  animation: flotar-bloque 2.6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.block--question {
+  background: var(--bloque);
+  color: var(--texto);
+  cursor: pointer;
+  box-shadow: inset -4px -4px 0 var(--bloque-oscuro);
+  transition: transform 0.5s;
+}
+
+.block--question:hover {
+  transform: rotateY(25deg) rotateX(10deg) scale(1.08);
+}
+
+.block--question.used {
+  background: var(--tierra-clara);
+  color: transparent;
+  box-shadow: inset -4px -4px 0 var(--tierra);
+  cursor: default;
+  animation: none;
+}
+
+.block--question.bump {
+  transform: translateY(-14px) rotateY(360deg);
+}
+
+.block--brick {
+  background: var(--ladrillo);
+  box-shadow: inset -4px -4px 0 var(--ladrillo-oscuro);
+  background-image:
+    linear-gradient(var(--texto) 2px, transparent 2px),
+    linear-gradient(90deg, var(--texto) 2px, transparent 2px);
+  background-size: 23px 15px;
+  transition: transform 0.4s;
+}
+
+.block--brick:hover {
+  transform: rotateY(-20deg) scale(1.05);
+}
+
+.block:nth-child(2) { animation-delay: 0.3s; }
+.block:nth-child(3) { animation-delay: 0.6s; }
+.block:nth-child(4) { animation-delay: 0.9s; }
+.block:nth-child(5) { animation-delay: 1.2s; }
+
+@keyframes flotar-bloque {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* --- Contenido del hero --- */
+.layer--texto {
+  position: relative;
+  z-index: 3;
+}
+
+.hero__content {
+  text-align: center;
+  padding: 30px 20px 60px;
+  color: var(--crema);
+}
+
+.hero__banner {
+  display: inline-block;
+  font-family: var(--fuente-pixel);
+  font-size: 0.7rem;
+  background: var(--texto);
+  color: var(--bloque);
+  padding: 8px 16px;
+  margin-bottom: 26px;
+  border: 3px solid var(--bloque);
+}
+
+.hero h1 {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+  text-shadow: 3px 3px 0 var(--texto);
+}
+
+.hero h2 {
+  font-family: var(--fuente-texto);
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 0 var(--texto);
+}
+
+.hero p {
+  font-size: 1.3rem;
+  max-width: 560px;
+  margin: 0 auto 30px;
+  text-shadow: 1px 1px 0 var(--texto);
+}
+
+.highlight {
+  color: var(--bloque);
+}
+
+.hero__botones {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* --- Tuberías decorativas (capa cercana, más parallax) --- */
+.layer--tuberias {
+  position: absolute;
+  bottom: 40px;
+  z-index: 1;
+}
+
+.pipe {
+  width: 70px;
+  height: 130px;
+  background: linear-gradient(90deg, var(--tuberia-oscura), var(--tuberia) 50%, var(--tuberia-oscura));
+  border: 3px solid var(--texto);
+}
+
+.pipe::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: -8px;
+  width: 86px;
+  height: 20px;
+  background: linear-gradient(90deg, var(--tuberia-oscura), var(--tuberia) 50%, var(--tuberia-oscura));
+  border: 3px solid var(--texto);
+}
+
+.pipe--left  { left: 4%; display: none; }
+.pipe--right { right: 4%; display: none; }
+
+@media (min-width: 860px) {
+  .pipe--left, .pipe--right { display: block; }
+}
+
+/* --- Personaje caminando --- */
+.layer--personaje {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  width: 100%;
+  height: 46px;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.player {
+  position: absolute;
+  bottom: 0;
+  width: 26px;
+  height: 40px;
+  animation: caminar-track 7s linear infinite;
+}
+
+.player__body {
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: 20px;
+  height: 26px;
+  background: var(--ladrillo);
+  border: 2px solid var(--texto);
+  border-radius: 4px 4px 0 0;
+}
+
+.player__body::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -2px;
+  width: 22px;
+  height: 10px;
+  background: var(--ladrillo);
+  border: 2px solid var(--texto);
+  border-radius: 6px 6px 0 0;
+}
+
+.player__leg {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 14px;
+  background: var(--texto);
+}
+
+.player__leg--l { left: 4px;  animation: patear 0.35s steps(2) infinite; }
+.player__leg--r { right: 4px; animation: patear 0.35s steps(2) infinite reverse; }
+
+@keyframes patear {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes caminar-track {
+  from { left: -30px; }
+  to   { left: 100%; }
+}
+
+/* --- Piso de ladrillos con inclinación 3D --- */
+.layer--piso {
+  position: relative;
+  z-index: 1;
+  height: 40px;
+  background: var(--tierra);
+  border-top: 4px solid var(--tierra-clara);
+  background-image: linear-gradient(90deg, var(--tierra-clara) 2px, transparent 2px);
+  background-size: 20px 100%;
+  transform: rotateX(35deg);
+  transform-origin: top;
+}
+
+/* ============ BOTONES ============ */
+.btn {
+  display: inline-block;
+  padding: 14px 24px;
+  font-family: var(--fuente-pixel);
+  font-size: 0.7rem;
+  border: 3px solid var(--texto);
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-3px) rotateX(10deg);
+}
+
+.btn--primary {
+  background: var(--ladrillo);
+  color: var(--crema);
+  box-shadow: 4px 4px 0 var(--texto);
+}
+
+.btn--primary:hover {
+  box-shadow: 6px 6px 0 var(--texto);
+}
+
+.btn--secondary {
+  background: var(--crema);
+  color: var(--texto);
+  box-shadow: 4px 4px 0 var(--texto);
+}
+
+/* ============ SECCIONES ============ */
+.section {
+  padding: 70px 0;
+}
+
+.section--alt {
+  background: #f0e6cf;
+}
+
+.section__title {
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.flag {
+  width: 18px;
+  height: 18px;
+  background: var(--tuberia);
+  display: inline-block;
+  clip-path: polygon(0 0, 100% 20%, 0 40%);
+}
+
+/* ============ ESTUDIOS (tarjeta con leve inclinación 3D al hover) ============ */
+.item--3d {
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--crema);
+  border: 3px solid var(--texto);
+  box-shadow: 5px 5px 0 var(--bloque-oscuro);
+  transition: transform 0.3s;
+  transform-style: preserve-3d;
+}
+
+.item--3d:hover {
+  transform: rotateX(4deg) rotateY(-4deg);
+}
+
+.item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.item__header h3 {
+  font-size: 0.85rem;
+}
+
+.item__fecha {
+  font-size: 1.1rem;
+  color: var(--texto-suave);
+}
+
+.item__subtitulo {
+  color: var(--ladrillo);
+  font-size: 1.2rem;
+  margin: 8px 0 0;
+}
+
+.nota {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 1.2rem;
+  max-width: 560px;
+  margin: 30px auto 0;
+}
+
+/* ============ HABILIDADES — tarjetas que se dan vuelta en 3D ============ */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  justify-content: center;
+}
+
+.skillcard {
+  width: 190px;
+  height: 150px;
+  perspective: 700px;
+}
+
+.skillcard__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.skillcard:hover .skillcard__inner {
+  transform: rotateY(180deg);
+}
+
+.skillcard__front, .skillcard__back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 3px solid var(--texto);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  gap: 10px;
+}
+
+.skillcard__front {
+  background: var(--bloque);
+  box-shadow: 4px 4px 0 var(--bloque-oscuro);
+  font-size: 2.2rem;
+}
+
+.skillcard__front span {
+  font-family: var(--fuente-pixel);
+  font-size: 0.55rem;
+  line-height: 1.5;
+  color: var(--texto);
+}
+
+.skillcard__back {
+  background: var(--ladrillo);
+  color: var(--crema);
+  transform: rotateY(180deg);
+  font-size: 1.05rem;
+  box-shadow: 4px 4px 0 var(--ladrillo-oscuro);
+}
+
+/* ============ META / CONTACTO ============ */
+.meta {
+  position: relative;
+  text-align: center;
+  background: linear-gradient(180deg, var(--cielo), var(--cielo-oscuro));
+  color: var(--crema);
+  overflow: hidden;
+}
+
+.flagpole {
+  position: absolute;
+  top: 0;
+  right: 12%;
+  width: 4px;
+  height: 100%;
+  background: var(--crema);
+}
+
+.flagpole::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 4px;
+  width: 26px;
+  height: 18px;
+  background: var(--tuberia);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  animation: ondear 2s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+@keyframes ondear {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(0.85); }
+}
+
+.contacto__texto {
+  font-size: 1.3rem;
+  margin-bottom: 24px;
+  text-shadow: 1px 1px 0 var(--texto);
+}
+
+.contacto__links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 1.2rem;
+}
+
+.contacto__links a {
+  color: var(--bloque);
+  border-bottom: 2px dashed var(--bloque);
+  transition: transform 0.2s;
+  display: inline-block;
+}
+
+.contacto__links a:hover {
+  color: var(--crema);
+  transform: translateY(-3px);
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 1.1rem;
+  background: var(--texto);
+  color: var(--crema);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 700px) {
+  .hud__content { flex-direction: column; gap: 10px; }
+  .hud__links { justify-content: center; gap: 12px; }
+  .hero h1 { font-size: 1rem; }
+  .layer--bloques { transform: scale(0.85); }
+  .cube { width: 56px; height: 56px; }
+  .cube__face { width: 56px; height: 56px; font-size: 1.4rem; }
+  .cube__face--front  { transform: translateZ(28px); }
+  .cube__face--back   { transform: translateZ(-28px) rotateY(180deg); }
+  .cube__face--right  { transform: rotateY(90deg) translateZ(28px); }
+  .cube__face--left   { transform: rotateY(-90deg) translateZ(28px); }
+  .cube__face--top    { transform: rotateX(90deg) translateZ(28px); }
+  .cube__face--bottom { transform: rotateX(-90deg) translateZ(28px); }
+}

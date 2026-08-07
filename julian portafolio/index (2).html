@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Julián Valentín Gallardo Benítez — Portafolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== HUD / NAVBAR ===== -->
+  <header class="hud">
+    <div class="container hud__content">
+      <span class="hud__logo">★ JULIÁN GALLARDO</span>
+      <nav>
+        <ul class="hud__links">
+          <li><a href="#sobre-mi">MUNDO 1</a></li>
+          <li><a href="#estudios">MUNDO 2</a></li>
+          <li><a href="#habilidades">ITEMS</a></li>
+          <li><a href="#contacto">META</a></li>
+        </ul>
+      </nav>
+      <div class="hud__stats">
+        <span class="coin3d"><span class="coin3d__face"></span></span>
+        <span id="coinCount">00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO 3D ===== -->
+  <section class="hero" id="sobre-mi">
+    <div class="scene" id="scene">
+
+      <div class="layer layer--nubes">
+        <div class="cloud cloud--1"></div>
+        <div class="cloud cloud--2"></div>
+        <div class="cloud cloud--3"></div>
+      </div>
+
+      <!-- Cubo 3D giratorio: representa las 4 habilidades -->
+      <div class="cube-wrap">
+        <div class="cube">
+          <div class="cube__face cube__face--front">🛠️</div>
+          <div class="cube__face cube__face--back">🧹</div>
+          <div class="cube__face cube__face--right">💽</div>
+          <div class="cube__face cube__face--left">🖥️</div>
+          <div class="cube__face cube__face--top">★</div>
+          <div class="cube__face cube__face--bottom">?</div>
+        </div>
+      </div>
+
+      <div class="layer layer--bloques">
+        <div class="block block--question" data-coin>?</div>
+        <div class="block block--brick"></div>
+        <div class="block block--question" data-coin>?</div>
+        <div class="block block--brick"></div>
+        <div class="block block--brick"></div>
+      </div>
+
+      <div class="container hero__content layer--texto">
+        <div class="hero__banner">MUNDO 1-1</div>
+        <h1>¡Hola! Soy <span class="highlight">Julián Valentín<br>Gallardo Benítez</span></h1>
+        <h2>Técnico en Informática · Nivel: Soporte Técnico</h2>
+        <p>
+          Me especializo en armado y desarmado de PC, instalación de software
+          y sistemas operativos, y limpieza y mantenimiento de equipos.
+          Resuelvo problemas de hardware y software con precisión y paciencia.
+        </p>
+        <div class="hero__botones">
+          <a href="#contacto" class="btn btn--primary">JUGAR ▶ Contactarme</a>
+          <a href="#" class="btn btn--secondary" download>Descargar CV</a>
+        </div>
+      </div>
+
+      <div class="pipe pipe--left layer--tuberias"></div>
+      <div class="pipe pipe--right layer--tuberias"></div>
+
+      <!-- personaje caminando -->
+      <div class="player-track layer--personaje">
+        <div class="player">
+          <div class="player__body"></div>
+          <div class="player__leg player__leg--l"></div>
+          <div class="player__leg player__leg--r"></div>
+        </div>
+      </div>
+
+      <div class="ground layer--piso"></div>
+    </div>
+  </section>
+
+  <!-- ===== ESTUDIOS ===== -->
+  <section class="section" id="estudios">
+    <div class="container">
+      <h2 class="section__title"><span class="flag"></span> Estudios</h2>
+
+      <div class="item item--3d">
+        <div class="item__header">
+          <h3>Técnico en Informática</h3>
+          <span class="item__fecha">Año — Año</span>
+        </div>
+        <p class="item__subtitulo">Colegio Ernesto Guevara</p>
+      </div>
+
+      <p class="nota">
+        💡 Recién estoy arrancando en el mundo laboral — todavía no tengo
+        experiencia formal, ¡pero sí muchas ganas de aprender y aportar!
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== HABILIDADES (POWER-UPS, tarjetas 3D) ===== -->
+  <section class="section section--alt" id="habilidades">
+    <div class="container">
+      <h2 class="section__title"><span class="flag"></span> Power-ups (Habilidades)</h2>
+      <p class="nota">Pasá el mouse sobre cada tarjeta para darla vuelta</p>
+      <div class="skills">
+
+        <div class="skillcard">
+          <div class="skillcard__inner">
+            <div class="skillcard__front">🛠️<span>Armado y desarmado de PC</span></div>
+            <div class="skillcard__back">Monto, desmonto y diagnostico componentes de hardware con precisión.</div>
+          </div>
+        </div>
+
+        <div class="skillcard">
+          <div class="skillcard__inner">
+            <div class="skillcard__front">💽<span>Instalación de software</span></div>
+            <div class="skillcard__back">Instalo y configuro programas según las necesidades de cada equipo.</div>
+          </div>
+        </div>
+
+        <div class="skillcard">
+          <div class="skillcard__inner">
+            <div class="skillcard__front">🖥️<span>Instalación de sistemas operativos</span></div>
+            <div class="skillcard__back">Formateo, particiono e instalo distintos sistemas operativos.</div>
+          </div>
+        </div>
+
+        <div class="skillcard">
+          <div class="skillcard__inner">
+            <div class="skillcard__front">🧹<span>Limpieza y mantenimiento de PC</span></div>
+            <div class="skillcard__back">Mantenimiento preventivo para alargar la vida útil de los equipos.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO / META ===== -->
+  <section class="section meta" id="contacto">
+    <div class="flagpole"></div>
+    <div class="container">
+      <h2 class="section__title">🏁 ¡Llegaste a la meta!</h2>
+      <p class="contacto__texto">¿Necesitás soporte técnico o querés contactarme? Escribime.</p>
+      <div class="contacto__links">
+        <a href="mailto:juliangallardo140408@gmail.com">juliangallardo140408@gmail.com</a>
+        <a href="tel:2964578264">2964-578264</a>
+        <a href="https://wa.me/542964578264" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Julián Valentín Gallardo Benítez · Nivel completado</p>
+  </footer>
+
+  <script>
+    // Contador de monedas
+    let coins = 0;
+    const coinCount = document.getElementById('coinCount');
+    document.querySelectorAll('[data-coin]').forEach(block => {
+      block.addEventListener('click', () => {
+        if (block.classList.contains('used')) return;
+        block.classList.add('used', 'bump');
+        coins++;
+        coinCount.textContent = String(coins).padStart(2, '0');
+        setTimeout(() => block.classList.remove('bump'), 300);
+      });
+    });
+
+    // Parallax 3D con el mouse en el hero
+    const scene = document.getElementById('scene');
+    const capas = document.querySelectorAll('.layer');
+
+    scene.addEventListener('mousemove', (e) => {
+      const rect = scene.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+      capas.forEach(capa => {
+        const profundidad = parseFloat(capa.dataset.profundidad || 10);
+        capa.style.transform = `translate3d(${x * profundidad}px, ${y * profundidad}px, 0)`;
+      });
+    });
+
+    scene.addEventListener('mouseleave', () => {
+      capas.forEach(capa => {
+        capa.style.transform = 'translate3d(0,0,0)';
+      });
+    });
+  </script>
+
+</body>
+</html>
